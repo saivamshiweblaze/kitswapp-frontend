@@ -63,10 +63,9 @@ export default function Login() {
     e.preventDefault(); setError(""); setLoading(true);
     try {
       const res = await api.post("login/", { username, password });
-      const { access, refresh, must_change_password } = res.data;
-      localStorage.setItem("access_token", access);
-      localStorage.setItem("refresh_token", refresh);
-      if (must_change_password) { navigate("/change-password"); return; }
+	const { access, refresh } = res.data;
+	localStorage.setItem("access_token", access);
+	localStorage.setItem("refresh_token", refresh);	
       const { role } = jwtDecode(access);
       const routes = { hod:"/hod/dashboard", faculty:"/faculty/dashboard", student:"/student/dashboard", exam_branch:"/exam/dashboard" };
       navigate(routes[role?.toLowerCase()] || "/login");
