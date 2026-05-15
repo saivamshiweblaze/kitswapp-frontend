@@ -44,6 +44,7 @@ export default function App() {
         <Route path="/gallery"      element={<Gallery />} />
         <Route path="/achievements" element={<Achievements />} />
         <Route path="/login"        element={<Login />} />
+	<Route path="/change-password" element={<ChangePassword />} />
         <Route path="/forgot-password"            element={<ForgotPassword />} />
         <Route path="/reset-password/:uid/:token" element={<ResetPassword />} />
 
